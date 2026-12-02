@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project follows [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] — 2026-12-02
+
+### Changed
+- Updated the plotting crate to `hazard3-st7789v` 0.10 and `hazard3-st7789v-graphics` 0.7.
+- Changed the backend model to mutually exclusive `riscv` and `arm` feature groups.
+- Made `riscv` the default backend, using Hazard3 time and sync crates.
+- Added the `arm` backend, using Embassy time and sync crates.
+- Updated Cargo metadata and crate documentation to describe RISC-V and ARM support.
+- Updated the release version and dependency examples to 0.7.0.
+
 ## [0.5.0] — 2026
 
 ### Changed

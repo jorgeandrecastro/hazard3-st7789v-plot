@@ -2,12 +2,13 @@
 #![forbid(unsafe_code)]
 //! # hazard3-st7789v-plot
 //!
-//! An adaptive, configurable Cartesian (X, Y) plotting engine for ST7789V TFT LCD
-//! displays, built on [`hazard3-st7789v`](https://docs.rs/hazard3-st7789v).
-//! This crate is part of [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async),
-//! a project independent of Embassy. The default backend is `time-hazard3`;
-//! to use upstream Embassy, disable default features and enable `time-upstream`.
-//! Exactly one backend must be enabled.
+//! An async `no_std` Cartesian (X, Y) plotting engine for ST7789V TFT LCD displays,
+//! built on [`hazard3-st7789v`](https://docs.rs/hazard3-st7789v).
+//! The driver supports RISC-V through [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async)
+//! and ARM targets through Embassy. The default `riscv` backend uses Hazard3 time and
+//! sync crates; disable default features and enable `arm` for Embassy.
+//! Exactly one backend must be enabled. Direct SPI rendering and an optional
+//! full-screen framebuffer are both available.
 //!
 //! ## Main features
 //!

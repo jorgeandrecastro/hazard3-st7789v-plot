@@ -1,7 +1,10 @@
 # hazard3-st7789v-plot
 
-A configurable Cartesian (X, Y) plotting engine for **ST7789V 240×320** TFT LCD displays, built on [`hazard3-st7789v`](https://crates.io/crates/hazard3-st7789v).
-It is part of [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async), an independent ecosystem for the RP2350's RISC-V Hazard3 cores, not affiliated with the Embassy project.
+An async `no_std` Cartesian (X, Y) plotting engine for **ST7789V 240×320** TFT LCD displays,
+built on [`hazard3-st7789v`](https://crates.io/crates/hazard3-st7789v).
+The driver supports RISC-V through [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async)
+and ARM targets through Embassy. Direct SPI rendering and an optional full-screen framebuffer
+are both available.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
 [![docs.rs](https://docs.rs/hazard3-st7789v-plot/badge.svg)](https://docs.rs/hazard3-st7789v-plot)
@@ -28,24 +31,24 @@ It is part of [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async)
 
 ```toml
 [dependencies]
-hazard3-st7789v-plot = "0.6"
+hazard3-st7789v-plot = "0.7"
 ```
 
-Version 0.6 of this new package must be published on crates.io before it can be installed.
-The default `time-hazard3` backend uses `hazard3-time`: the application must provide a compatible time driver and runtime. See the [Hazard3 Async quick start](https://github.com/jorgeandrecastro/hazard3-async#quick-start).
+The default `riscv` backend uses `hazard3-time` and `hazard3-sync`.
+The application must provide a compatible time driver, executor and configuration.
+See the [Hazard3 Async quick start](https://github.com/jorgeandrecastro/hazard3-async#quick-start).
 
-To use the official Embassy backend instead:
+For an ARM application using Embassy, disable the default features and select `arm`:
 
 ```toml
 [dependencies]
-hazard3-st7789v-plot = { version = "0.6", default-features = false, features = ["time-upstream"] }
+hazard3-st7789v-plot = { version = "0.7", default-features = false, features = ["arm"] }
 ```
 
-Enable exactly one backend and use a compatible time driver.
+Exactly one backend must be enabled. Do not enable `riscv` and `arm` together.
 If the driver or graphics layer are also direct dependencies, use
-`hazard3-st7789v = "0.9"` and `hazard3-st7789v-graphics = "0.6"` with the same
-backend. For `time-upstream`, disable their default features as well.
-Cargo features are additive: do not mix the two backends.
+`hazard3-st7789v = "0.10"` and `hazard3-st7789v-graphics = "0.7"` with the same
+backend. Disable their default features when selecting `arm`.
 
 ### Migration from `embassy-st7789v-plot`
 
